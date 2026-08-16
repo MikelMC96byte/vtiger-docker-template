@@ -1,0 +1,22 @@
+services:
+  vtiger:
+    build: .
+    image: vtiger-docker:local
+    container_name: vtiger
+    restart: unless-stopped
+    ports:
+      - "${host_port:-8080}:80"
+    environment:
+      VTIGER_DB_NAME: ${VTIGER_DB_NAME:-vtiger}
+      VTIGER_DB_USER: ${VTIGER_DB_USER:-vtiger}
+      VTIGER_DB_PASS: ${VTIGER_DB_PASS:?set VTIGER_DB_PASS in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-}
+    volumes:
+      - vtiger_source_volume:/var/www/html/
+      - vtiger_mysql_data_volume:/var/lib/mysql
+
+volumes:
+  vtiger_source_volume:
+    name: vtiger_source_volume
+  vtiger_mysql_data_volume:
+    name: vtiger_mysql_data_volume
